@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Joana</title>
+    <style>
+        :root {
+            --pink-dark: #ff0a54;
+            --pink-medium: #ff477e;
+            --bg-soft: #fff0f3;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-soft);
+        }
+
+        /* --- Pantalla de Bloqueo --- */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--pink-dark), var(--pink-medium));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        /* --- Contenido Principal --- */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem); /* Responsive font size */
+            color: var(--pink-dark);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .message-box {
+            max-width: 600px;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: #555;
+            line-height: 1.6;
+            opacity: 0;
+            transition: opacity 3s ease;
+        }
+
+        /* --- Globos de Corazón con Letras --- */
+        .heart-balloon {
+            position: absolute;
+            bottom: -100px;
+            background-color: var(--pink-medium);
+            width: 60px;
+            height: 60px;
+            transform: rotate(-45deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: floatUp 8s linear forwards;
+        }
+
+        .heart-balloon::before, .heart-balloon::after {
+            content: "";
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: inherit;
+            border-radius: 50%;
+        }
+
+        .heart-balloon::before { top: -30px; left: 0; }
+        .heart-balloon::after { left: 30px; top: 0; }
+
+        .letter {
+            color: white;
+            transform: rotate(45deg); /* Enderezar la letra */
+            font-weight: bold;
+            font-size: 20px;
+            z-index: 5;
+            position: relative;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Ajustes para móviles pequeños */
+        @media (max-width: 480px) {
+            .heart-balloon { width: 45px; height: 45px; }
+            .heart-balloon::before, .heart-balloon::after { width: 45px; height: 45px; }
+            .heart-balloon::before { top: -22px; }
+            .heart-balloon::after { left: 22px; }
+            .letter { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="lock-screen">
+        <div class="login-card">
+            <h2 style="color: var(--pink-dark)">💝 Para Joana</h2>
+            <input type="password" id="passInput" placeholder="Contraseña">
+            <button onclick="unlock()" style="background: var(--pink-dark); color:white; border:none; padding:10px 20px; border-radius:10px; cursor:pointer;">Entrar</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="musica.mp3">
+    </audio>
+
+    <div class="main-container" id="mainContainer">
+        <h1>¡Feliz Cumpleaños Joana mi pastelito!</h1>
+        <div class="message-box" id="msg">
+            <p>Hoy celebramos tu vida. Eres una persona increíble y este es un pequeño detalle para recordarte lo especial que eres. ¡Que todos tus sueños se cumplan hoy y siempre, "¡Felicidades, hermosa! Hoy el sol brilla más fuerte porque es tu día. Me llena de orgullo ver todo lo que has logrado y la mujer increíble en la que te conviertes cada día. ¡Prepárate, porque este año vamos a conquistar cada meta que te propongas! Que la alegría te desborde y que nunca te falten motivos para sonreír. ¡Te amo con todo lo que soy,festeja como te mereces!", al lado de toda tu familia y tus seres querido baby.</p>
+        </div>
+    </div>
+
+    <script>
+        const name = "JOANA";
+        let letterIndex = 0;
+
+        function unlock() {
+            const input = document.getElementById('passInput').value;
+            if (input.toLowerCase() === "lobita") { // CONTRASEÑA
+                document.getElementById('lock-screen').style.transform = 'translateY(-100%)';
+                document.getElementById('mainContainer').style.opacity = '1';
+                document.getElementById('bgMusic').play();
+
+                setTimeout(() => {
+                    document.getElementById('msg').style.opacity = '1';
+                }, 2000);
+
+                setInterval(createHeart, 500);
+            } else {
+                alert("Clave incorrecta");
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-balloon';
+            
+            // Agregar letra
+            const span = document.createElement('span');
+            span.className = 'letter';
+            span.innerText = name[letterIndex];
+            heart.appendChild(span);
+            
+            // Ciclar letras del nombre
+            letterIndex = (letterIndex + 1) % name.length;
+
+            heart.style.left = Math.random() * 90 + "vw";
+            const colors = ['#ff0a54', '#ff477e', '#ff7096', '#ff85a1'];
+            heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 8000);
+        }
+    </script>
+</body>
+</html>
